@@ -590,8 +590,8 @@ async function figureMaterial(line){
   const raw=shot.getImageData(0,0,w,h).data,paint=mask.getImageData(0,0,w,h).data;
   const depth=new Float32Array(w*h),glow=new Float32Array(w*h);
   const lamp={x:1113,y:257,height:138,offset:0,ratio:1};
-  // A broad diffuse studio source. Preserve microtexture and the fluted foot
-  // without reflecting a white highlight into any of the pigmented shades.
+  // Blend the diffuse body with the photographed form. Roll off the bright
+  // end of the reflection independently so dark paint retains its hue.
   const radius=new Float32Array(h);
   if(!wall)for(let y=0;y<h;y++)for(let x=0;x<w/2;x++){
    if(raw[(y*w+x)*4+3]>55){radius[y]=w*.5-x;break}
@@ -606,14 +606,17 @@ async function figureMaterial(line){
    const foot=clamp((y-403)/232,0,1);
    const head=clamp((95-y)/95,0,1);
    const join=y-(410-5*u*u);
-   let light=1-.19*edge-.14*side*side-.13*foot*foot-.035*head*head;
-   if(Math.abs(join)<2.8)light*=.68;
-   else if(join>=3){
-    const rib=Math.cos(Math.asin(u*.97)*69.5);
-    light*=.95+.034*rib-.118*Math.pow(.5-.5*rib,4);
-   }
-   const grain=(val-(raw[j-4]*.26+raw[j-3]*.61+raw[j-2]*.13+raw[j+4]*.26+raw[j+5]*.61+raw[j+6]*.13)*.5);
-   depth[n]=Math.min(1,light+clamp(grain/560,-.011,.011))
+   const body=1-.19*edge-.15*side*side-.14*foot*foot-.035*head*head;
+   const relief=join>2;
+   const f=val/(relief?151:154);
+   const key=f<=1?f:1+.26*Math.tanh((f-1)*3.25);
+   const model=relief?.69:.56;
+   depth[n]=body*(1-model)+(key*.94+.06)*model;
+   const soft=Math.exp(-(((u+.46)/.37)**2)-(((y-85)/72)**2));
+   const sideLight=Math.exp(-(((u+.52)/.39)**2)-(((y-275)/126)**2));
+   glow[n]=.061*soft+.032*sideLight+.014*clamp((key-.99)*4,0,1);
+   depth[n]-=.1*Math.pow(Math.abs(u),7)+.035*head*head;
+   if(Math.abs(join)<2.2){depth[n]=.8*body;paint[j+3]=85}
   }
   return{w,h,raw,paint,depth,glow}
  })()
@@ -625,16 +628,21 @@ function figure(line,index,light){
   const {w,h,raw,paint,depth,glow}=await figureMaterial(line);
   const img=makeCanvas(w,h),g=img.getContext('2d'),data=g.createImageData(w,h),out=data.data;
   const col=rgb(palette[line][index].h);
+  const pale=wall?0:clamp((.26*col[0]+.61*col[1]+.13*col[2]-183)/57,0,1);
   const amb=night===1?[.78,.65,.52]:night===2?[.56,.669,.795]:[1,1,1];
   out.set(raw);
   for(let k=0,j=0;k<depth.length;k++,j+=4){
    if(!raw[j+3])continue;
-   const a=wall?paint[j+3]/255:1;
+   const a=wall?paint[j+3]/255:paint[j+3]===85?.34:1;
    let d=depth[k];
+   if(pale&&d>.975)d-=pale*(d-.975)*.78;
    if(night)d=1+(d-1)*(d<.69?.88:.51);
    for(let q=0;q<3;q++){
-    let val=col[q]*d;
-    if(wall&&val>225)val=225+30*(1-Math.exp((225-val)/30));
+    let val=col[q]*d+(wall?0:(255-col[q])*glow[k]);
+    if(val>225){
+     const knee=wall?225:Math.max(225,col[q]);
+     if(val>knee)val=knee+(255-knee)*(1-Math.exp((knee-val)/Math.max(1,255-knee)));
+    }
     out[j+q]=(raw[j+q]*(1-a)+val*a)*amb[q]
    }
    if(night===1&&glow[k]>.001)glowPixel(out,j,glow[k]*a,col)
