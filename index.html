@@ -290,25 +290,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  & .ar-gem {border-radius:2px;width:7px;height:48px}
  & .ar-editor h3 {font-size:clamp(23px,2.1cqw,32px);letter-spacing:-.033em}
  & .ar-caption {letter-spacing:.065em;font-size:12px}
- & #ar-swatches.ar-studio-palette {display:block;padding:0;min-width:0}
- & .ar-shelf{position:relative;width:100%;aspect-ratio:2.5/1;touch-action:pan-y;user-select:none;isolation:isolate;border-radius:8px;overflow:hidden;background:var(--tint)}
- & .ar-shelf canvas {width:100%;height:100%;display:block}
- & .ar-models {position:absolute;inset:0 1.3%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
- & .ar-models button.ar-paint {padding:0;display:block;position:relative;aspect-ratio:auto;background:none;border:0;border-radius:0;height:100%;width:100%;box-shadow:none;transform:none;filter:none;-webkit-tap-highlight-color:transparent}
- & .ar-paint:focus-visible {outline-offset:-3px}
- & .ar-models button:after {content:"";position:absolute;left:8%;width:84%;bottom:3.5%;height:3px;border-radius:1px;background:#fffcf5;box-shadow:0 1px 5px #27190870;transform:scaleX(0);transition:transform .24s}
- & .ar-models button[aria-pressed=true]:after {background:#162e24;box-shadow:0 0 0 .7px #fff9eccc;transform:scaleX(.86)}
- & .ar-models button span {background:#1b2923f0;color:#fffcf5;box-shadow:0 6px 15px #271a1422;position:absolute;bottom:11%;left:50%;border-radius:5px;width:max-content;max-width:212%;overflow-wrap:anywhere;opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity .15s;font-size:12px;line-height:1.28;padding:6px 9px;z-index:2}
- & .ar-models button:first-child span{left:5%;transform:none}
- & .ar-models button:last-child span{left:auto;right:5%;transform:none}
- & .ar-models button:focus-visible span{opacity:1}
- & .ar-shelf-nav {display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;align-items:center;margin-top:3px}
- & .ar-shelf-nav output{display:block;color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;letter-spacing:0;text-align:center}
- & .ar-shelf-nav small {font-size:12px;font-weight:400;margin-left:4px;color:var(--mut);font-variant-numeric:tabular-nums}
- & .ar-shelf-nav button {height:42px;font-size:13px;border-radius:5px}
- & .ar-shelf-nav button:hover {background:var(--tint)}
- & .ar-shelf-nav button[data-action=catalog] {font-weight:500;gap:7px;padding:0 8px;margin-left:9px;color:var(--green)}
- & .ar-shelf-nav button[data-action=catalog] svg{width:16px}
  & .ar-gallery {width:min(860px,96%);max-height:91dvh;border-radius:14px;overscroll-behavior:contain}
  & .ar-gallery .ar-modal{gap:0;min-height:300px;padding:0 22px 18px}
  & .ar-gallery .ar-split{position:sticky;z-index:2;top:0;padding:16px 0 10px;background:var(--paper)}
@@ -321,11 +302,31 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  & .ar-glist span {font:15px/1.13 Georgia,serif;padding:0 5px;max-width:100%;overflow-wrap:anywhere}
  & .ar-glist small {font-size:11px;opacity:.82}
  & .ar-gallery button.ar-close {width:40px;height:40px}
- & #ar-calc {margin-top:-7px}
+ & #ar-swatches.ar-studio-palette {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px 3px;padding:7px 2px;background:#fff;border-radius:6px;min-width:0}
+ & #ar-swatches.ar-studio-palette .ar-paint{width:100%;height:clamp(54px,4.5cqw,68px);padding:4px 2px;box-shadow:none;background:transparent;overflow:visible;border-radius:6px;aspect-ratio:auto}
+ & .ar-paint canvas,& .ar-current canvas,& .ar-glist canvas {object-fit:contain;display:block;filter:drop-shadow(0 1.7px 1.1px #21170d25)}
+ & .ar-paint canvas,& .ar-current canvas{height:100%;width:100%;min-width:0;pointer-events:none}
+ & #ar-swatches.ar-studio-palette .ar-paint[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px #234d3e}
+ & #ar-swatches.ar-studio-palette .ar-paint[aria-pressed=true]:after{content:'';position:absolute;bottom:1px;left:34%;width:32%;border-radius:1px;height:2px;background:#234d3e}
+ & .ar-current{background:white;border-radius:4px;flex-shrink:0;width:67px;height:87px;padding:2px 3px 4px}
+ & #ar-selection .ar-find{margin-left:auto;border-radius:6px;width:40px;height:42px;flex-shrink:0}
+ & .ar-find:hover {background:var(--tint)}
+ & .ar-editor #ar-selection{padding-top:10px;gap:12px}
+ & .ar-editor h3 {font-size:clamp(21px,1.9cqw,28px)}
+ & .ar-editor{gap:10px}
+ & .ar-glist button {padding:8px 0 10px}
+ & .ar-glist canvas{height:152px;width:100%;padding:0 6px 6px;background:#fff;margin-bottom:5px}
+ & .ar-glist button:not([aria-pressed=true]){background:white;color:#1b2b25}
+ & .ar-glist button[aria-pressed=true]{box-shadow:0 0 0 2px var(--green)}
+ & .ar-glist button {padding-top:0}
+ & .ar-glist button canvas{padding-top:9px}
+ & #ar-calc {margin-top:0}
+
+
 }
 @media (hover:hover) {
- #aturi-room .ar-models button:hover:after{transform:scaleX(.86)}
- #aturi-room .ar-models button:hover span{opacity:1}
+
+
  #aturi-room .ar-glist button:hover {filter:brightness(.97)}
 }
 @container(min-width:871px){
@@ -342,8 +343,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  #aturi-room #ar-selection {padding-top:10px;gap:10px}
  #aturi-room .ar-editor h3 {font-size:22px}
  #aturi-room .ar-gem {height:42px}
- #aturi-room .ar-shelf-nav {grid-template-columns:40px minmax(0,1fr) 40px auto}
- #aturi-room .ar-shelf-nav button {height:44px}
+ #aturi-room .ar-current{width:54px;height:70px}
+ #aturi-room #ar-swatches.ar-studio-palette .ar-paint{height:clamp(48px,13.3cqw,65px)}
+
+
  #aturi-room .ar-gallery .ar-modal {padding:0 13px 15px}
  #aturi-room .ar-gallery .ar-split {padding:10px 0}
  #aturi-room .ar-glist {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -352,11 +355,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
  #aturi-room .ar-zones button {min-height:40px}
  #aturi-room .ar-views .ar-thumb {height:min(9.4cqw,40px)}
  #aturi-room .ar-note {font-size:12px;margin:2px 12px 0}
- #aturi-room .ar-note svg:first-child {display:none}
+ #aturi-room .ar-note > svg:first-child {display:none}
  #aturi-room .ar-note button svg {display:block}
 }
 @container(max-width:370px){
- #aturi-room .ar-shelf-nav button[data-action=catalog]{padding:0 3px;margin-left:2px}
+
  #aturi-room .ar-glist {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
@@ -564,97 +567,78 @@ function mountLamp(ctx,i,light,img){
 }
 
 
-// Public links store catalogue indices. Reorder only the presentation.
-const editions={
- MIA:[['Выбор Aturi',14,4,28,25,20],['Светлые',0,1,2,3,5],['Дымчатые',9,10,6,11,12],['Тёплые',16,17,18,15,13],['Природные',29,26,27,7,8],['Морские',23,24,22,19,21]],
- Velvet:[['Выбор Aturi',13,10,28,4,27],['Белые',0,1,2,3,6],['Кремовые',5,7,9,8,11],['Землистые',12,14,15,16,17],['Контрасты',18,26,23,24,25],['Прохладные',22,21,19,20,30],['Оливковые',29,31,30,17,28]]
-};
-const paperCache={},shelfCache=new Map();
-const chooseSet=(line,id)=>editions[line].findIndex(g=>g.slice(1).includes(id));
-function shelfMask(wall,w,h){
- const mask=makeCanvas(w,h).getContext('2d',{willReadFrequently:true});mask.scale(w/1983,h/793);
- const draw=(j,p)=>{mask.globalCompositeOperation=j<0?'destination-out':'source-over';mask.fillStyle='rgb('+((j+1)*40)+',0,0)';mask.fill(p)};
- const rect=(j,x,y,w,h,r=0)=>{let p=new Path2D();p.roundRect(x,y,w,h,r);draw(j,p)};
- if(wall){
-  const blocks=[[62.5,405,351,109,367],[445.5,785,733,491,749],[826,1164,1113,872,1129],[1205,1544,1493,1253,1510],[1585,1931,1879,1636,1892]];
-  blocks.forEach(([left,right,lamp,start,end],i)=>{
-    rect(i,left,160,right-left,437,3);
-    const disc=new Path2D();disc.arc(lamp-.4,257.2,24,0,PI*2);draw(-1,disc);rect(-1,lamp-5,188,9.9,138,1);
-    mask.save();mask.translate(start,0);mask.scale((end-start)/258,1);
-    draw(-1,new Path2D('M0 598V540L8 524Q11 522 26 523V506Q26 501 33 501H171L177 498L208 504L237 502L233 523L249 525L258 538V598Z'));mask.restore()
-  });
- }else{
-  const path=new Path2D('M0 75 C63 75 119 125 119 192 C119 262 121 278 149 356 Q166 409 166 468 C166 550 147 611 109 691 Q106 702 86 703 Q0 710 -87 703 Q-106 701 -110 691 C-146 612 -166 552 -166 468 Q-165 410 -149 356 C-122 273 -119 266 -119 192 C-119 124 -63 75 0 75Z');
-  [222,612,995,1381,1767].forEach((cx,i)=>{
-   mask.save();mask.translate(cx,0);draw(i,path);
-
-   draw(-1,new Path2D('M-167 473 Q-30 483 167 473 L167 480 Q5 491 -167 480Z'));mask.restore()
-  })
- }
- return mask.getImageData(0,0,w,h).data
-}
-async function shelfSource(line){
- if(!paperCache[line])paperCache[line]=(async()=>{
-  const wall=line==='Velvet',src=await asset(wall?'velvet':'mia'),w=mini?1000:1350,h=Math.round(w*.4);
-  const c=makeCanvas(w,h),g=c.getContext('2d',{willReadFrequently:true});
-  g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,h);
-  const raw=g.getImageData(0,0,w,h).data,mask=shelfMask(wall,w,h);
-  const depth=new Float32Array(w*h),glow=new Float32Array(w*h),idx=new Uint8Array(w*h);
-  const mounts=[351,733,1113,1493,1879].map(x=>({x,y:257,height:138,offset:0,ratio:1}));
-  const divider=wall?[163,187,144,204,134]:[95,170,96,151,87];
-  for(let j=0,k=0;k<idx.length;k++,j+=4){
-   let id=mask[j+3]?Math.round(mask[j]/40):0;
-   let y=Math.floor(k/w)*(793/h),x=k%w*(1983/w);
-   let val=.26*raw[j]+.61*raw[j+1]+.13*raw[j+2];
-   if(id&&id<6){
-    idx[k]=id;
-    let f=val/divider[id-1];
-    if(!wall&&y<470)f=.96*f+.04;
-    depth[k]=f;
-    if(wall){
-     glow[k]=upDown(x,y,mounts[id-1]);
-    }
-   }
+// Each interactive sample uses a single photographed form. Its silhouette and paintable area are separate.
+const figureSource={},figureCache=new Map();
+async function figureMaterial(line){
+ if(figureSource[line])return figureSource[line];
+ return figureSource[line]=(async()=>{
+  const wall=line==='Velvet',src=await asset(wall?'velvet':'mia');
+  const w=wall?362:336,h=wall?534:636,sx=wall?812:444,sy=wall?158:73;
+  const shot=makeCanvas(w,h).getContext('2d',{willReadFrequently:true});
+  const mask=makeCanvas(w,h).getContext('2d',{willReadFrequently:true});
+  const form=new Path2D(wall?
+    'M828 161H1162L1164 163V614L1170 667V688Q1170 690 1166 690H818Q815 690 815 687V668L827 615V164Z':
+    'M612 76C678 76 730 128 730 192 C730 272 734 280 760 355 Q777 402 777 470 Q777 594 720 690 Q717 700 699 701Q612 709 525 701 Q505 699 502 690 C467 621 447 543 447 469 Q447 408 463 356 C490 279 493 266 493 192 C493 127 546 76 612 76Z');
+  for(const g of [shot,mask]){g.translate(-sx,-sy);g.clip(form)}
+  shot.drawImage(src,0,0,1983,793);
+  if(wall){
+   mask.fillRect(826,160,339,437);
+   mask.globalCompositeOperation='destination-out';
+   mask.fill(new Path2D('M872 600V540L879 525Q881 522 899 523V506Q899 501 906 501H1046L1050 498L1081 504L1107 502L1104 523H1118L1129 538V598Z'));
+   mask.beginPath();mask.arc(1112.4,257.2,24.3,0,PI*2);mask.fill();mask.fillRect(1108,188,10,138)
+  }else{
+   mask.fill(form);mask.globalCompositeOperation='destination-out';
+   mask.fill(new Path2D('M445 473Q608 484 780 473L780 480Q598 490 445 480Z'))
   }
-  return{raw,w,h,mask,idx,depth,glow}
- })();
- return paperCache[line]
+  const raw=shot.getImageData(0,0,w,h).data,paint=mask.getImageData(0,0,w,h).data;
+  const depth=new Float32Array(w*h),glow=new Float32Array(w*h);
+  const lamp={x:1113,y:257,height:138,offset:0,ratio:1};
+  for(let n=0,j=0;n<depth.length;n++,j+=4){
+   if(!paint[j+3])continue;
+   const val=.26*raw[j]+.61*raw[j+1]+.13*raw[j+2];
+   const f=val/(wall?144:159);
+   depth[n]=wall?f:(f<1?.18+.82*f:1+(f-1)*.52);
+   if(wall)glow[n]=upDown(n%w+sx,Math.floor(n/w)+sy,lamp)
+  }
+  return{w,h,raw,paint,depth,glow}
+ })()
 }
-function shelfPicture(line,page,night){
- const key=line+page+':'+night;
- if(shelfCache.has(key))return shelfCache.get(key);
+function figure(line,index,light){
+ const wall=line==='Velvet',night=wall?light:0,key=line+index+':'+night;
+ if(figureCache.has(key))return figureCache.get(key);
  const pending=(async()=>{
-  const wall=line==='Velvet',{w,h,raw,idx,mask,depth,glow}=await shelfSource(line),img=makeCanvas(w,h),g=img.getContext('2d');
-  const data=g.createImageData(w,h),out=data.data;out.set(raw);
-  const paints=editions[line][page].slice(1).map(id=>rgb(palette[line][id].h));
-  const tones=paints.map(c=>.26*c[0]+.61*c[1]+.13*c[2]);
-  const amb=night===1?(wall?[.78,.65,.52]:[1.04,.858,.685]):night===2?[.56,.669,.795]:[1,1,1];
-  for(let j=0,k=0;k<idx.length;k++,j+=4){
-    const t=idx[k]-1;
-    if(t<0){
-     if(night)for(let q=0;q<3;q++)out[j+q]*=amb[q];continue
-    }
-    const a=mask[j+3]/255,co=paints[t],base=depth[k],lum=tones[t];
-    let level=base;
-    if(night&&wall)level=1+(base-1)*(base<.69?.88:.51);
-    // Keep detail of turned wood, flutes and matte plaster, including neutral highlights.
-    if(!wall&&level>1)level=1+(level-1)*.81;
-    const silk=wall?0:Math.max(0,base-.93)*(.25+.35*Math.max(0,base-1.08))*(255-lum);
-    const fall=night===1&&wall?glow[k]:0;
-    for(let q=0;q<3;q++){
-     let val=(co[q]*level+silk)*(q===0?1.034:q===2?.954:1);
-     if(lum>213&&val>206)val=206+49*(1-Math.exp((206-val)/49));
-     val=val*amb[q];
-     if(val>237)val=237+18*(1-Math.exp((237-val)/18));
-     out[j+q]=raw[j+q]*amb[q]*(1-a)+val*a;
-    }
-    if(fall>.0005)glowPixel(out,j,fall*a,co);
+  const {w,h,raw,paint,depth,glow}=await figureMaterial(line);
+  const img=makeCanvas(w,h),g=img.getContext('2d'),data=g.createImageData(w,h),out=data.data;
+  const col=rgb(palette[line][index].h);
+  const amb=night===1?[.78,.65,.52]:night===2?[.56,.669,.795]:[1,1,1];
+  out.set(raw);
+  for(let k=0,j=0;k<depth.length;k++,j+=4){
+   if(!raw[j+3])continue;
+   const a=paint[j+3]/255;
+   let d=depth[k];
+   if(night)d=1+(d-1)*(d<.69?.88:.51);
+   const sheen=wall?0:Math.max(0,d-.995)*.54;
+   for(let q=0;q<3;q++){
+    let val=(col[q]*d+(255-col[q])*sheen);
+    if(val>225)val=225+30*(1-Math.exp((225-val)/30));
+    out[j+q]=(raw[j+q]*(1-a)+val*a)*amb[q]
+   }
+   if(night===1&&glow[k]>.001)glowPixel(out,j,glow[k]*a,col)
   }
   g.putImageData(data,0,0);
   return img
  })();
- if(shelfCache.size>8)shelfCache.delete(shelfCache.keys().next().value);
- shelfCache.set(key,pending);return pending
+ if(figureCache.size>=68)figureCache.delete(figureCache.keys().next().value);
+ figureCache.set(key,pending);return pending
+}
+async function placeFigure(canvas,line,index,light,big=false){
+ const key=line+index+':'+light;
+ if(canvas.dataset.img===key)return;
+ canvas.dataset.img=key;
+ const source=await figure(line,index,light);
+ if(!canvas.isConnected||canvas.dataset.img!==key)return;
+ canvas.width=big?source.width:108;canvas.height=big?source.height:Math.round(108*source.height/source.width);
+ const g=canvas.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(source,0,0,canvas.width,canvas.height)
 }
 
 
@@ -1207,70 +1191,33 @@ function navFrame(from,to){
 }
 
 
-let trayLine='',trayPage=0,traySelected='',traySource='',swipe=null,ignoreUntil=0;
-const trayTitle=(line,pg)=>editions[line][pg][0];
-const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function traySelectHTML(line){
- return '<div class="ar-shelf"><canvas aria-hidden="true" width="1000" height="400"></canvas><div class="ar-models" role="group" aria-label="'+(line==='MIA'?'Матрёшки MIA':'Миниатюры Velvet')+'"></div></div><div class="ar-shelf-nav"><button data-flip="-1" aria-label="Предыдущие оттенки">'+icon('chevron-left')+'</button><output aria-live="polite"></output><button data-flip="1" aria-label="Следующие оттенки">'+icon('chevron-right')+'</button><button data-action="catalog">'+icon('grid-2x2')+'Все '+palette[line].length+'</button></div>'
-}
-function flipTray(direction){
- if(s.z==='b')return;
- const n=editions[family(s.z)].length;
- trayPage=(trayPage+direction+n)%n;
- renderTray(direction);icons()
-}
-function placeShelf(can,img){
- if(!can.isConnected)return;
- can.width=img.width;can.height=img.height;
- can.getContext('2d').drawImage(img,0,0)
-}
-function renderTray(dir=0){
- const box=$('#ar-swatches'),line=family(s.z),changed=traySelected!==s.z+':'+s.colors[s.z];
- const build=trayLine!==line||!box.querySelector('.ar-shelf');
- if(build||changed&&!editions[line][trayPage]?.slice(1).includes(s.colors[s.z]))trayPage=Math.max(0,chooseSet(line,s.colors[s.z]));
- traySelected=s.z+':'+s.colors[s.z];trayLine=line;box.className='ar-studio-palette';
+let trayLine='',traySource='';
+function renderTray(){
+ const box=$('#ar-swatches'),line=family(s.z),current=s.colors[s.z];
+ const build=trayLine!==line||!box.querySelector('.ar-paint');
+ trayLine=line;box.className='ar-studio-palette';
+ box.dataset.line=line;
  if(build){
-  box.innerHTML=traySelectHTML(line);traySource='';
-  const el=box.querySelector('.ar-shelf');
-  el.addEventListener('pointerdown',e=>{swipe={x:e.clientX,y:e.clientY,id:e.pointerId}});
-  el.addEventListener('pointercancel',()=>{swipe=null});
-  el.addEventListener('pointerup',e=>{
-   if(!swipe||swipe.id!==e.pointerId)return;
-   const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
-   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){ignoreUntil=performance.now()+240;flipTray(dx>0?-1:1)}
-  })
+  box.setAttribute('role','group');box.setAttribute('aria-label',line==='MIA'?'Матрёшки MIA':'Миниатюры Velvet');
+  box.innerHTML=palette[line].map((c,i)=>'<button class="ar-paint cursor-interaction" aria-label="'+c.n+'" data-color="'+i+'" title="'+c.n+' · '+c.c+'"><canvas aria-hidden="true"></canvas></button>').join('');
+  traySource=''
  }
- const models=box.querySelector('.ar-models'),set=editions[line][trayPage].slice(1);
- const id=line+':'+trayPage;
- if(models.dataset.tray!==id){
-  models.dataset.tray=id;
-  models.innerHTML=set.map(i=>{
-   const c=palette[line][i];
-   return '<button class="ar-paint cursor-interaction" aria-label="'+c.n+'" data-color="'+i+'" data-name="'+c.n+'"><span>'+c.n+'</span></button>'
-  }).join('');
-  box.querySelector('output').innerHTML=trayTitle(line,trayPage)+' <small>'+(trayPage+1)+' / '+editions[line].length+'</small>';
- }
- models.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.color===s.colors[s.z]));
- const canvas=box.querySelector('canvas'),key=id+':'+s.light;
- if(traySource!==key){
-  traySource=key;
-  shelfPicture(line,trayPage,s.light).then(img=>{
-   if(key!==traySource||!canvas.isConnected)return;placeShelf(canvas,img);
-   if(dir&&!reduceMotion())canvas.animate([{transform:'translateX('+(dir*3)+'%)',opacity:.63},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})
-  })
- }
+ const selection=$('#ar-selection');
+ selection.innerHTML='<button data-action="catalog" class="ar-current" aria-label="Рассмотреть все оттенки '+line+'"><canvas aria-hidden="true"></canvas></button><div aria-live="polite"><h3>'+chosen(s.z).n+'</h3><div class="ar-caption">'+line+' &nbsp;·&nbsp; '+chosen(s.z).c+'</div></div><button data-action="catalog" class="ar-find" aria-label="Все оттенки и поиск по названию или коду">'+icon('search')+'</button>';
+ placeFigure(selection.querySelector('canvas'),line,current,s.light,true);
+ const key=line+':'+s.light;
+ box.querySelectorAll('button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',i===current);
+  if(traySource!==key)placeFigure(b.querySelector('canvas'),line,i,s.light)
+ });
+ traySource=key
 }
 function catalogue(){
- const line=family(s.z),isWall=line==='Velvet',seen=new Set(),tiles=[];
- for(let [pg,g] of editions[line].entries()){
-  for(const [slot,n] of g.slice(1).entries()){
-   if(seen.has(n))continue;seen.add(n);
-   let c=palette[line][n];
-   tiles.push('<button data-sample="'+n+'" aria-pressed="'+(s.colors[s.z]===n)+'" data-pg="'+pg+'" data-slot="'+slot+'" data-find="'+c.n+' '+c.c+'" aria-label="'+c.n+'"><canvas aria-hidden="true" width="242" height="465"></canvas><span>'+c.n+'</span><small>'+c.c+'</small></button>')
-  }
- }
+ const line=family(s.z);
+ const tiles=palette[line].map((c,n)=>'<button data-sample="'+n+'" aria-pressed="'+(s.colors[s.z]===n)+'" data-find="'+c.n+' '+c.c+'" aria-label="'+c.n+'"><canvas aria-hidden="true"></canvas><span>'+c.n+'</span><small>'+c.c+'</small></button>');
  dlg.classList.add('ar-gallery');
  modal(line+' · '+longs[s.z],'<input type="search" aria-label="Найти оттенок" placeholder="Название или код оттенка" autocomplete="off" id="ar-lookup"><div class="ar-glist">'+tiles.join('')+'</div><p class="ar-empty" role="status" hidden>Такого оттенка нет в этой коллекции.</p>');
+ dlg.scrollTop=0;
  const clean=t=>t.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[-\s]/g,'');
  const list=$$('.ar-glist button');
  $('#ar-lookup').oninput=e=>{
@@ -1278,19 +1225,7 @@ function catalogue(){
   for(const b of list){b.hidden=!clean(b.dataset.find).includes(q);if(!b.hidden)count++}
   $('.ar-empty').hidden=!!count
  };
- const light=s.light;
- (async()=>{
-  for(let pg=0;pg<editions[line].length&&dlg.open;pg++){
-   const img=await shelfPicture(line,pg,light);
-   for(const b of list.filter(b=>+b.dataset.pg===pg)){
-    const c=b.querySelector('canvas'),g=c.getContext('2d'),slot=+b.dataset.slot;
-    const cx=(isWall?[224,606,993,1380,1767]:[222,612,995,1381,1767])[slot],ww=isWall?380:372;
-    g.imageSmoothingQuality='high';
-    g.drawImage(img,(cx-ww/2)*img.width/1983,(isWall?70:30)*img.height/793,ww*img.width/1983,(isWall?670:724)*img.height/793,0,0,c.width,c.height)
-   }
-   await new Promise(resolve=>requestAnimationFrame(resolve))
-  }
- })()
+ for(const b of list)placeFigure(b.querySelector('canvas'),line,+b.dataset.sample,s.light,true)
 }
 dlg.addEventListener('close',()=>dlg.classList.remove('ar-gallery'));
 
@@ -1310,7 +1245,7 @@ function refresh(){
  $('.ar-gem').style.background=styleFor(z);
  const box=$('#ar-swatches');box.className=stone?'ar-mats':'';
  if(stone){
-  box.innerHTML=materials.map((m,i)=>'<button class="ar-item" data-material="'+i+'" aria-pressed="'+(i===s.mat)+'"><span class="ar-mat"></span>'+m+'</button>').join('');
+  box.removeAttribute("data-line");box.setAttribute("aria-label","Материалы фартука");box.innerHTML=materials.map((m,i)=>'<button class="ar-item" data-material="'+i+'" aria-pressed="'+(i===s.mat)+'"><span class="ar-mat"></span>'+m+'</button>').join('');
   $$('.ar-mat').forEach((el,i)=>el.style.background=materialBG(i))
  }else renderTray();
  const calc=$('#ar-calc');
@@ -1439,7 +1374,7 @@ function exportList(){
  lines.push('','Корзина и текущая примерка могут отличаться. Расчёт ориентировочный. Заказ не оформлен.');download('Aturi — список покупок.txt',lines.join(String.fromCharCode(10)))
 }
 function help(){
- modal('Как примерить цвет','<p>Нажмите на поверхность в комнате. Для мебели выберите матрёшку, для стен — миниатюру с диваном. Листайте подборки стрелками или откройте все оттенки для поиска. Кнопка «Лампы» зажигает бра в комнате и в миниатюре. Поменяйте оттенок и посмотрите, как он выглядит у окна и при свете ламп. «До» показывает исходную обстановку.</p>'+(mini?'':'<p>В режиме 3D повернитесь мышью или пальцем. Идите клавишами W, A, S, D или кнопками на экране. Стрелки вверх и вниз — шаг, влево и вправо — поворот. Для точного сравнения вернитесь к виду по снимку.</p>')+'<p>Для фасадов и комода взята MIA, для стен — Velvet. Палитра и фасовки по каталогу Aturi от 23.11.2026. Складские остатки и цены не подключены.</p><p>Площадь умножаем на число слоёв и расход, затем добавляем запас. Начальные значения — пример. Подбор фасовок учитывает остаток и число банок.</p><p class="ar-muted">MIA — 130 г/м² за слой, Velvet — 100 г/м². По умолчанию 2 слоя и запас 10%. Расход зависит от подготовки поверхности и исходного цвета. Экран передаёт цвет приблизительно.</p>'+(!mini?'<p class="ar-muted">Интерьеры и образцы созданы встроенным ImageGen по референсу квартиры. Для прогулки собрана отдельная трёхмерная модель. Мелкие детали в разных видах могут отличаться.</p>':'')+'<button class="ar-primary" data-action="close">Понятно</button>')
+ modal('Как примерить цвет','<p>Нажмите на поверхность в комнате. Для мебели выберите матрёшку, для стен — миниатюру с диваном. Нажмите на лупу, чтобы рассмотреть образцы и найти оттенок по названию или коду. Кнопка «Лампы» зажигает бра в комнате и в миниатюре. Поменяйте оттенок и посмотрите, как он выглядит у окна и при свете ламп. «До» показывает исходную обстановку.</p>'+(mini?'':'<p>В режиме 3D повернитесь мышью или пальцем. Идите клавишами W, A, S, D или кнопками на экране. Стрелки вверх и вниз — шаг, влево и вправо — поворот. Для точного сравнения вернитесь к виду по снимку.</p>')+'<p>Для фасадов и комода взята MIA, для стен — Velvet. Палитра и фасовки по каталогу Aturi от 23.11.2026. Складские остатки и цены не подключены.</p><p>Площадь умножаем на число слоёв и расход, затем добавляем запас. Начальные значения — пример. Подбор фасовок учитывает остаток и число банок.</p><p class="ar-muted">MIA — 130 г/м² за слой, Velvet — 100 г/м². По умолчанию 2 слоя и запас 10%. Расход зависит от подготовки поверхности и исходного цвета. Экран передаёт цвет приблизительно.</p>'+(!mini?'<p class="ar-muted">Интерьеры и образцы созданы встроенным ImageGen по референсу квартиры. Для прогулки собрана отдельная трёхмерная модель. Мелкие детали в разных видах могут отличаться.</p>':'')+'<button class="ar-primary" data-action="close">Понятно</button>')
 }
 dlg.addEventListener('close',()=>{dlg.oninput=null});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1464,8 +1399,7 @@ root.addEventListener('click',e=>{
  if(d.zone){screen(d.zone);return}
  if(d.view!=null){travel(+d.view);return}
  if(d.light!=null){s.light=+d.light;redraw();return}
- if(d.flip!=null){flipTray(+d.flip);return}
- if(d.color!=null||d.sample!=null){if(d.color!=null&&performance.now()<ignoreUntil)return;const id=Number(d.color??d.sample);if(d.sample!=null){trayPage=+d.pg;dlg.close()}if(s.colors[s.z]!==id)stash();s.colors[s.z]=id;past=false;redraw();return}
+ if(d.color!=null||d.sample!=null){const id=Number(d.color??d.sample);if(d.sample!=null){dlg.close()}if(s.colors[s.z]!==id)stash();s.colors[s.z]=id;past=false;redraw();return}
  if(d.material!=null){if(s.mat!==+d.material)stash();s.mat=+d.material;past=false;redraw();return}
  if(d.inc!=null||d.dec!=null){let idx=Number(d.inc??d.dec);s.bag[idx].q+=d.inc!=null?1:-1;if(s.bag[idx].q<1)s.bag.splice(idx,1);refresh();save();bag();return}
  switch(d.action){
@@ -1490,7 +1424,7 @@ root.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;
  if(e.key==='Escape'){if(root.classList.contains('ar-expanded'))$('[data-action=expand]').click();else if(walking)toggleWalk();else if(tour)changeTour();else if(past){past=false;redraw()}return}
- if(e.target.closest('#ar-swatches')&&['ArrowLeft','ArrowRight'].includes(e.key)&&s.z!=='b'){e.preventDefault();const step=e.key==='ArrowRight'?1:-1;flipTray(step);$('.ar-models button').focus({preventScroll:true});return}
+ if(e.target.matches('.ar-paint')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const step=e.key==='ArrowRight'?1:-1;const list=$('.ar-paint');list[(list.indexOf(e.target)+step+list.length)%list.length].focus({preventScroll:true});return}
  if(walking)return;
  if(tour&&['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','KeyW','KeyS','KeyA','KeyD'].includes(e.code)){
   e.preventDefault();if(!e.repeat)nextTour(['ArrowUp','ArrowRight','KeyW','KeyD'].includes(e.code)?1:-1);return
